@@ -34,6 +34,11 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _check_production(self):
+        if self.DATABASE_URL.startswith("postgres://"):
+            self.DATABASE_URL = self.DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
+        elif self.DATABASE_URL.startswith("postgresql://"):
+            self.DATABASE_URL = self.DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
+
         if self.ENVIRONMENT == "production":
             if len(self.SECRET_KEY) < 32 or "change_me" in self.SECRET_KEY:
                 raise ValueError("SECRET_KEY must be a random string of 32+ characters in production")

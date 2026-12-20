@@ -79,6 +79,22 @@ Demo logins (created when `SEED_DEMO_DATA=true`, password = `ADMIN_PASSWORD`):
 3. The rate limiter is in-memory per process; use Redis (or a gateway) when running several instances.
 4. Real payments are intentionally out of scope: add a payment provider (e.g. Stripe) before the "pending" → "confirmed" step.
 
+## Deploy to Render + Vercel
+
+The backend and frontend deploy independently:
+
+1. Push this repository to GitHub.
+2. In Render, create a Blueprint from `render.yaml`. Render creates the PostgreSQL database and API service.
+3. When Render asks for environment values, enter:
+   - `FRONTEND_URL`: the Vercel production URL (for example `https://shopmind.vercel.app`)
+   - `GEMINI_API_KEY`: your Gemini API key (can be blank if chat is not needed)
+   - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: optional admin bootstrap credentials
+4. In Vercel, import the same repository and set the **Root Directory** to `frontend`.
+5. In Vercel, add `NEXT_PUBLIC_API_URL` with the Render API URL, without a trailing slash (for example `https://shopmind-api.onrender.com`).
+6. Deploy the frontend, then update Render's `FRONTEND_URL` to the exact Vercel production URL and redeploy the API.
+
+The included Render Blueprint enables table creation and demo seed data for a first deployment. After confirming the app works, set `AUTO_CREATE_TABLES=false` and `SEED_DEMO_DATA=false` in Render. For a real production database, create and run the Alembic migration before disabling table creation.
+
 ## Structure
 ```
 backend/app/{core,db,models,schemas,services,agents,api/v1}
