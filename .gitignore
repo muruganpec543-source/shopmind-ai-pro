@@ -1,0 +1,44 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies
+node_modules/
+.venv/
+
+# Frontend builds and caches
+.next/
+out/
+.cache/
+*.tsbuildinfo
+
+# Backend Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Test and coverage output
+htmlcov/
+.coverage
+.coverage.*
+coverage/
+coverage.xml
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
