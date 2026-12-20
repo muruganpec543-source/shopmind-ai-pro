@@ -94,7 +94,7 @@ The backend and frontend deploy independently:
 5. In Vercel, add `NEXT_PUBLIC_API_URL` with the Render API URL, without a trailing slash (for example `https://shopmind-api.onrender.com`).
 6. Deploy the frontend, then update Render's `FRONTEND_URL` to the exact Vercel production URL and redeploy the API.
 
-The included Render Blueprint enables table creation and demo seed data for a first deployment. It uses a dedicated `shopmind` PostgreSQL schema so it can safely share an existing database. Create that schema first (`CREATE SCHEMA IF NOT EXISTS shopmind`) and append `?options=-csearch_path%3Dshopmind` to the external database URL. After confirming the app works, set `AUTO_CREATE_TABLES=false` and `SEED_DEMO_DATA=false` in Render. For a real production database, create and run the Alembic migration before disabling table creation.
+The included Render Blueprint enables table creation, demo seed data, and the one-click demo login for a first deployment. It uses a dedicated `shopmind` PostgreSQL schema so it can safely share an existing database. Create that schema first (`CREATE SCHEMA IF NOT EXISTS shopmind`) and append `?options=-csearch_path%3Dshopmind` to the external database URL. After confirming the app works, set `AUTO_CREATE_TABLES=false` and `SEED_DEMO_DATA=false` in Render. Set `DEMO_LOGIN_ENABLED=false` when demo access should be disabled. For a real production database, create and run the Alembic migration before disabling table creation.
 
 ## Structure
 ```

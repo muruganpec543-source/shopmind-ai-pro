@@ -24,6 +24,7 @@ class Settings(BaseSettings):
 
     AUTO_CREATE_TABLES: bool = True
     SEED_DEMO_DATA: bool = True
+    DEMO_LOGIN_ENABLED: bool = False
     ADMIN_EMAIL: str = ""
     ADMIN_PASSWORD: str = ""
 

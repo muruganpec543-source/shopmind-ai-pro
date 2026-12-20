@@ -58,7 +58,7 @@ def login(response: Response, db: DbSession, form: Annotated[OAuth2PasswordReque
 
 @router.post("/demo", response_model=TokenOut, dependencies=[Depends(auth_limiter)])
 def demo_login(response: Response, db: DbSession):
-    if settings.is_production or not settings.SEED_DEMO_DATA:
+    if not settings.DEMO_LOGIN_ENABLED or not settings.SEED_DEMO_DATA:
         raise Forbidden("Demo login is not available")
     user = db.scalars(select(User).where(User.email == "demo@shopmind.ai")).first()
     if not user or not user.is_active:
