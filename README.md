@@ -86,7 +86,7 @@ The backend and frontend deploy independently:
 1. Push this repository to GitHub.
 2. In Render, create a Blueprint from `render.yaml`. The Blueprint creates the API service and prompts for the existing PostgreSQL `DATABASE_URL`.
 3. When Render asks for environment values, enter:
-   - `DATABASE_URL`: the existing Render PostgreSQL internal database URL with `?options=-csearch_path%3Dshopmind`
+   - `DATABASE_URL`: the existing Render PostgreSQL external database URL with `?options=-csearch_path%3Dshopmind`
    - `FRONTEND_URL`: the Vercel production URL (for example `https://shopmind.vercel.app`)
    - `GEMINI_API_KEY`: your Gemini API key (can be blank if chat is not needed)
    - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: optional admin bootstrap credentials
@@ -94,7 +94,7 @@ The backend and frontend deploy independently:
 5. In Vercel, add `NEXT_PUBLIC_API_URL` with the Render API URL, without a trailing slash (for example `https://shopmind-api.onrender.com`).
 6. Deploy the frontend, then update Render's `FRONTEND_URL` to the exact Vercel production URL and redeploy the API.
 
-The included Render Blueprint enables table creation and demo seed data for a first deployment. It uses a dedicated `shopmind` PostgreSQL schema so it can safely share an existing database. Create that schema first (`CREATE SCHEMA IF NOT EXISTS shopmind`) and append `?options=-csearch_path%3Dshopmind` to the internal database URL. After confirming the app works, set `AUTO_CREATE_TABLES=false` and `SEED_DEMO_DATA=false` in Render. For a real production database, create and run the Alembic migration before disabling table creation.
+The included Render Blueprint enables table creation and demo seed data for a first deployment. It uses a dedicated `shopmind` PostgreSQL schema so it can safely share an existing database. Create that schema first (`CREATE SCHEMA IF NOT EXISTS shopmind`) and append `?options=-csearch_path%3Dshopmind` to the external database URL. After confirming the app works, set `AUTO_CREATE_TABLES=false` and `SEED_DEMO_DATA=false` in Render. For a real production database, create and run the Alembic migration before disabling table creation.
 
 ## Structure
 ```
